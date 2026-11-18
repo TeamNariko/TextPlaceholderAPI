@@ -93,6 +93,7 @@ java {
 }
 
 jar {
+	archiveFileName = 'placeholder-api-nariko.jar'
 	from("LICENSE") {
 		rename { "${it}_${project.base.archivesName}"}
 	}

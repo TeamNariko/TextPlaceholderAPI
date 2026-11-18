@@ -542,12 +542,14 @@ public class PlayerPlaceholders {
         });
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("player", "team_color"), (ctx, arg) -> {
+            var fallback = arg == null || arg.isBlank() ? "NARIKO_NOTEAM_PLHD" : arg;
             if (ctx.hasEntity()) {
                 var team = ctx.entity().getTeam();
-                return PlaceholderResult.value(team == null && team.getColor().isPresent() ? (arg != null ? Component.literal(arg) : Component.literal("white")) : Component.literal(team.getColor().orElseThrow().getSerializedName()));
-            } else {
-                return arg != null ? PlaceholderResult.value(Component.literal(arg)) : PlaceholderResult.invalid("No player!");
+                if (team != null && team.getColor().isPresent()) {
+                    return PlaceholderResult.value(Component.literal(team.getColor().orElseThrow().getSerializedName()));
+                }
             }
+            return PlaceholderResult.value(Component.literal(fallback));
         });
 
         Placeholders.registerCommon(Identifier.fromNamespaceAndPath("player", "team_name"), (ctx, arg) -> {
