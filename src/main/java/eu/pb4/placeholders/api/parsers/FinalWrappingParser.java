@@ -6,7 +6,6 @@ import eu.pb4.placeholders.api.node.parent.FinalizerNode;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.ResolutionContext;
-import net.minecraft.network.chat.Style;
 
 import java.util.Optional;
 import java.util.function.Function;
@@ -23,14 +22,16 @@ public record FinalWrappingParser(FinalizerNode.Finalizer finalizer, boolean isD
 
 
     public static final FinalWrappingParser FLATTEN_COMPONENT = new FinalWrappingParser(x -> {
-        var res = Component.empty();
-        x.visitUnbounded((style, text) -> {
-            if (!text.isEmpty()) {
-                res.getSiblings().add(Component.literal(text).withStyle(style));
+        var result = Component.empty();
+        x.visitUnbounded((style, contents) -> {
+            if (!contents.isEmpty()) {
+                result.append(Component.literal(contents).withStyle(style));
             }
+
             return Optional.empty();
-        }, Style.EMPTY);
-        return res;
+        }, x.getStyle());
+
+        return result;
     });
 
     public static FinalWrappingParser resolving(ResolutionContext resolutionContext) {

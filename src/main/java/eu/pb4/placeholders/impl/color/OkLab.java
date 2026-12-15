@@ -2,6 +2,7 @@ package eu.pb4.placeholders.impl.color;
 
 import eu.pb4.placeholders.impl.GeneralUtils;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
 
 // https://bottosson.github.io/posts/oklab/
 public record OkLab(float l, float a, float b) {
@@ -67,9 +68,9 @@ public record OkLab(float l, float a, float b) {
             //mult = 1 / (max + min);
         }
         return GeneralUtils.rgbToInt(
-                 Math.clamp(r * mult, 0.0F, 1.0F),
-                 Math.clamp(g * mult, 0.0F, 1.0F),
-                 Math.clamp(b * mult, 0.0F, 1.0F)
+                 Math.clamp(r * mult, 0, 1),
+                 Math.clamp(g * mult, 0, 1),
+                 Math.clamp(b * mult, 0, 1)
         );
     }
 }
